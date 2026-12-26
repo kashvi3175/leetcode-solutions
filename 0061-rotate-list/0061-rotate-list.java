@@ -15,33 +15,26 @@ class Solution {
         }
         ListNode curr=head;
         ListNode tail=head;
-        int length=0;
+        int length=1;
         while(tail.next!=null){
             tail=tail.next;
             length++;
-            
         }
 
-        length++;
         k=k%length;
         if(k==0){
-            return curr;
+            return head;
         }
-
         tail.next=curr;
-        
 
-        for(int i =0;i<length-k-1;i++){
-            
 
+        for(int i =0 ;i<length -k-1;i++ ){
             curr=curr.next;
-
-
         }
         ListNode newtail=curr;
         ListNode newhead=newtail.next;
-
         newtail.next=null;
         return newhead;
+
     }
 }
